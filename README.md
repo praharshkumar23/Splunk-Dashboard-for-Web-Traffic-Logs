@@ -311,3 +311,38 @@ It enables administrators and security analysts to quickly understand traffic be
 
 ---
 
+
+
+## Beginner-Friendly Web Log Terms
+
+| Term | Plain-English meaning |
+|---|---|
+| **HTTP** | The protocol browsers and web servers use to exchange requests and responses. HTTPS is HTTP protected with TLS encryption. |
+| **HTTP method** | The action requested by a client. `GET` usually requests data; `POST` commonly sends data to a server. |
+| **HTTP status code** | A number returned by a web server to describe the result: 2xx usually means success, 3xx redirection, 4xx a client-side issue, and 5xx a server-side error. |
+| **Access log** | A record of web requests, often including time, client IP, method, path, status code, and user-agent. |
+| **User-Agent** | A header that describes the browser, application, or client making a request. It can be spoofed. |
+| **Source IP** | The network address seen as the origin of a request. Proxies and NAT can affect what is recorded. |
+| **Dashboard** | A collection of charts, tables, and counters that summarizes selected data. |
+| **SPL** | Splunk Search Processing Language, used to filter and summarize log events. |
+| **Timechart** | A Splunk command that groups data into time intervals to show how activity changes over time. |
+| **Baseline** | The expected level or pattern of normal traffic, used as a comparison for unusual activity. |
+| **Anomaly** | A data point or behaviour that differs from the normal pattern; it needs investigation, not automatic judgement. |
+| **False positive** | A suspicious-looking request that turns out to be legitimate. |
+
+### Beginner investigation approach
+
+Start with the selected time range, confirm the log source and fields, then review request volume, status codes, paths, and source addresses. Compare unusual activity with the normal baseline and check related firewall, DNS, authentication, or endpoint logs before escalating.
+
+**Important:** A large number of 404 or 500 responses does not automatically mean an attack. Misconfigured applications, broken links, scanners, and routine errors can produce similar patterns.
+
+
+---
+
+## Maintainer & Learning Notes
+
+Maintained by **Praharsh Kumar** as part of an entry-level cybersecurity and technical learning portfolio. This README is written to help beginners understand the purpose of the project and the terms used in it.
+
+When reusing any dataset, screenshot, sample log, code, or other third-party material, keep the original author's credit and follow the source project's license. Existing source references in this README are retained.
+
+[GitHub](https://github.com/praharshkumar23) · [LinkedIn](https://www.linkedin.com/in/praharshkumar23)
