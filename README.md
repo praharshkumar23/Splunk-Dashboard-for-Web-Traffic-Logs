@@ -41,6 +41,7 @@ It is designed for **web monitoring, security analysis, and performance troubles
 - [Conclusion](#conclusion)
 - [Future Enhancements](#future-enhancements)
 - [Beginner-Friendly Web Log Terms](#beginner-friendly-web-log-terms)
+- [Related SOC Projects](#related-soc-projects)
 - [Maintainer & Learning Notes](#maintainer-learning-notes)
 
 ## 🎯 Objectives
@@ -282,9 +283,9 @@ source="apache_logs.json" host="webserver" sourcetype="_json"
 **Visualization**: Choropleth Map
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET
-| table ip
+index=web_lab source="apache_logs.json" host="webserver" sourcetype="_json" method=GET
 | iplocation ip
+| where isnotnull(Country) AND Country!=""
 | stats count by Country
 | geom geo_countries featureIdField="Country"
 ```
@@ -303,7 +304,7 @@ source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" m
 * 📊 Time-range analysis of the indexed sample
 * 🚨 Error detection (4xx & 5xx)
 * 🌐 Geographic traffic visualization
-* 🔍 Insight into popular resources and users
+* 🔍 Insight into popular resources and client IPs
 * 🔐 Useful for security and anomaly detection
 
 ---
