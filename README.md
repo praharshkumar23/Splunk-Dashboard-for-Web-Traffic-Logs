@@ -289,6 +289,9 @@ index=web_lab source="apache_logs.json" host="webserver" sourcetype="_json" meth
 | stats count by Country
 | geom geo_countries featureIdField="Country"
 ```
+
+**Prerequisites:** `iplocation` needs a usable GeoIP lookup. The choropleth `geom` step also requires the `geo_countries` feature lookup to be installed. Geographic results are approximate and may be unavailable for some addresses. See the [Splunk command reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.0/quick-reference/commands-by-category).
+
 <img width="1918" height="964" alt="84" src="https://github.com/user-attachments/assets/f8692378-76a0-4314-9d81-2089ca374331" />
 <img width="1919" height="967" alt="85" src="https://github.com/user-attachments/assets/58fc6232-8d3a-4ce2-bc19-fa8f3d2a5c0f" />
 <img width="1918" height="966" alt="86" src="https://github.com/user-attachments/assets/22ba7412-bee9-475e-b293-c2b75368efc6" />
