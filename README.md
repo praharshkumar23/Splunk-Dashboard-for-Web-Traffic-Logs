@@ -18,7 +18,7 @@
 
 ## 📌 Project Overview
 This project demonstrates the creation of an **interactive Splunk dashboard** to analyze **Apache Web Traffic Logs** in JSON format.  
-The dashboard provides insights into the included web-traffic sample, error trends, top resources, user IPs, and geographic traffic distribution.
+The dashboard provides time-range analysis of the included web-traffic sample, HTTP response trends, top resources, client IPs, and optional geographic enrichment.
 
 It is designed for **web monitoring, security analysis, and performance troubleshooting**.
 
@@ -47,8 +47,8 @@ It is designed for **web monitoring, security analysis, and performance troubles
 - Analyze overall web traffic volume
 - Monitor successful and failed HTTP responses
 - Identify top requested URIs
-- Track top users by IP address
-- Visualize web traffic geographically using a Choropleth Map
+- Track top client IP addresses
+- Visualize public client IPs geographically using Splunk GeoIP enrichment (where lookup data is available)
 
 ---
 
@@ -60,15 +60,13 @@ It is designed for **web monitoring, security analysis, and performance troubles
 ---
 
 ## 📂 Dataset Details
-- **Source**: `apache_mixed_access_full (1).json`
+- **Source file**: `apache_logs.json`
+- **Recommended index**: `web_lab`
 - **Host**: `webserver`
 - **Sourcetype**: `_json`
-- **Key Fields**:
-  - `ip`
-  - `method`
-  - `uri`
-  - `status`
-  - `_time`
+- **Key Fields**: `ip`, `timestamp`, `method`, `uri`, `status`, `bytes`, `referrer`, `user_agent`.
+
+**Verified sample profile:** 2,000 records, 250 unique client IPs, and GET-only requests. Response counts: 200 (1,168), 302 (138), 304 (151), 401 (86), 403 (132), 404 (158), 500 (77), and 503 (90). This is a static sample, not a live web-server feed.
 
 ---
 
@@ -92,7 +90,7 @@ Settings → Add Data → Upload
 <img width="1919" height="1079" alt="6" src="https://github.com/user-attachments/assets/ed55e849-2393-4853-82f7-7e88d7436ece" />
 <img width="1919" height="965" alt="7" src="https://github.com/user-attachments/assets/41ea4a1b-e874-4711-a3c7-5e4f129750ee" />
 
-4. Set:
+4. Select or create the index `web_lab`, then set:
 - Source Type: `_json`
 - Host: `webserver`
 <img width="1919" height="963" alt="8" src="https://github.com/user-attachments/assets/c0a50776-5bbb-4486-b662-c7d41420b090" />
@@ -106,12 +104,12 @@ Settings → Add Data → Upload
 
 Verify ingestion:
 ```spl
-source="apache_logs.json"
+index=web_lab source="apache_logs.json"
 ````
 
 ---
 
-> **Current repository data:** The committed `apache_logs.json` contains 2,000 records from 250 client IPs. All records use the `GET` method. The README's historical dashboard walkthrough includes searches and screenshots that reference additional mixed-access JSON files; those files are not present in the current repository tree. Keep those screenshots as historical evidence, but the queries that name missing files require those datasets to be added or the searches adapted to `apache_logs.json`.
+> **Dataset and screenshot note:** The tracked `apache_logs.json` contains 2,000 GET requests from 250 client IPs. The original dashboard screenshots include some panels captured during an earlier build using additional mixed-access files that are not tracked in this repository. Those screenshots are retained as historical build evidence; the SPL examples below are aligned to the currently committed `apache_logs.json`, so counts may differ from those historical screenshots.
 
 ## 📊 Dashboard Creation
 
@@ -119,7 +117,7 @@ source="apache_logs.json"
 
 * **Dashboard Name**: Web Traffic Logs Dashboard
 * **Dashboard Type**: Classic Dashboard
-* **Permissions**: Private
+* **Permissions**: Private in the Splunk instance used for the screenshot. This is a saved dashboard setting, not a GitHub repository permission.
 <img width="1919" height="963" alt="14" src="https://github.com/user-attachments/assets/d5ed37e3-b921-4e53-8454-92b0cff3edff" />
 <img width="1919" height="965" alt="15" src="https://github.com/user-attachments/assets/dba5a3b6-e294-482a-b801-0f07121bffb3" />
 <img width="1919" height="966" alt="16" src="https://github.com/user-attachments/assets/a23e1b5a-14f5-4705-8f4a-76be2fe2c50c" />
@@ -180,7 +178,7 @@ source="apache_logs.json" host="webserver" sourcetype="_json"
 **Visualization**: Single Value
 
 ```spl
-source="apache_mixed_logs.json" host="webserver" sourcetype="_json" method=GET status=200
+index=web_lab source="apache_logs.json" host="webserver" sourcetype="_json" method=GET status=200
 | stats count AS "Successful Responses"
 ```
 <img width="1919" height="964" alt="42" src="https://github.com/user-attachments/assets/2e2efe0b-cd0e-4337-897f-f4e2c726a228" />
@@ -199,7 +197,7 @@ source="apache_mixed_logs.json" host="webserver" sourcetype="_json" method=GET s
 **Visualization**: Single Value
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+index=web_lab source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status>=400 AND status<500
 | stats count AS "Client Errors"
 ```
@@ -256,7 +254,7 @@ source="apache_logs.json" host="webserver" sourcetype="_json"
 
 ---
 
-### 🔹 Top Users by IP Address
+### 🔹 Top Client IP Addresses
 
 **Visualization**: Bar Chart
 
@@ -302,7 +300,7 @@ source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" m
 
 ## ✅ Key Features
 
-* 📊 Real-time traffic monitoring
+* 📊 Time-range analysis of the indexed sample
 * 🚨 Error detection (4xx & 5xx)
 * 🌐 Geographic traffic visualization
 * 🔍 Insight into popular resources and users
@@ -364,7 +362,16 @@ Start with the selected time range, confirm the log source and fields, then revi
 
 ---
 
+## Related SOC Projects
+
+- [HTTP Log Analysis with Splunk](https://github.com/praharshkumar23/SSH-HTTP-Log-Analysis-using-Splunk) — a separate Zeek-style HTTP dataset with additional investigation fields.
+- [Multi-Source Log Correlation Lab](https://github.com/praharshkumar23/SOC-Multi-Source-Log-Correlation-Lab) — correlate web activity with authentication, firewall and application events.
+- [DNS Threat Detection with Splunk](https://github.com/praharshkumar23/SOC-DNS-Threat-Detection-Splunk) — extend the investigation to DNS telemetry.
+- [SOC Analyst Portfolio](https://github.com/praharshkumar23/SOC-Analyst-Portfolio) — broader SOC investigation reports and project index.
+
 ## Maintainer & Learning Notes
+
+Official references: [Splunk Search Reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference) · [Apache HTTP Server Log Files](https://httpd.apache.org/docs/2.4/logs.html).
 
 Maintained by **Praharsh Kumar** as part of an entry-level cybersecurity and technical learning portfolio. This README is written to help beginners understand the purpose of the project and the terms used in it.
 
