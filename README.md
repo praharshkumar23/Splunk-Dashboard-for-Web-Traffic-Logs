@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  ![Splunk](https://img.shields.io/badge/SIEM-Splunk-000000?logo=splunk)
-  ![Source](https://img.shields.io/badge/Logs-Apache%20Access-blue)
-  ![Sample](https://img.shields.io/badge/Sample-2%2C000%20events-2F855A)
+  <img alt="Splunk" src="https://img.shields.io/badge/SIEM-Splunk-000000?logo=splunk" />
+  <img alt="Source" src="https://img.shields.io/badge/Logs-Apache%20Access-blue" />
+  <img alt="Sample" src="https://img.shields.io/badge/Sample-2%2C000%20events-2F855A" />
 </p>
 
 A Splunk dashboard project for exploring Apache access-log activity, including request volume, response codes, requested URIs and client IP distribution.
